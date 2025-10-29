@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saber Coletivo | A educação é um Direito, Não um Privilégio.</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'main-dark-green': '#0F4C5C',
+                        'accent-green': '#25A18E',   
+                        'light-green-bg': '#E8F5E9', 
+                        'text-light': '#FFFFFF',     
+                        'text-dark': '#212529',      
+                        'hover-green': '#1E8171',    
+                    },
+                    boxShadow: {
+                        'soft-lift': '0 15px 35px rgba(0, 0, 0, 0.1)', 
+                        'btn-accent': '0 4px 15px rgba(37, 161, 142, 0.5)', 
+                        'section-overlay': 'inset 0 0 50px rgba(0, 0, 0, 0.1)', 
+                    },
+                    fontFamily: {
+                        sans: ['"Lato"', 'sans-serif'],
+                        display: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Estilos de onda e cor do body */
+        body {
+            background: linear-gradient(180deg, rgba(232, 245, 233, 1) 0%, rgba(255, 255, 255, 1) 100%);
+            background-color: #F8F8F8;
+        }
+
+        .section-wave-top {
+            position: relative;
+            background-color: #0F4C5C; 
+            z-index: 10;
+        }
+        .section-wave-top::before {
+            content: '';
+            position: absolute;
+            top: -1px; 
+            left: 0;
+            width: 100%;
+            height: 100px; 
+            background-color: #E8F5E9; 
+            clip-path: ellipse(50% 100% at 50% 100%); 
+            z-index: 5;
+        }
+
+        .section-wave-bottom {
+            position: relative;
+            background-color: #E8F5E9; 
+            z-index: 10;
+        }
+        .section-wave-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; 
+            left: 0;
+            width: 100%;
+            height: 100px; 
+            background-color: #0F4C5C; 
+            clip-path: ellipse(50% 100% at 50% 0%); 
+            z-index: 5;
+        }
+        
+        /* Estilo para simular a linha do tempo/fluxo na seção de metodologia */
+        .flow-card {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-text-dark">
+
+    <nav class="bg-main-dark-green text-text-light fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-3xl font-black tracking-wider text-accent-green uppercase font-display">
+                    SABER COLETIVO
+                </a>
+                <div class="hidden sm:block">
+                    <a href="#metodologia" class="text-text-light hover:text-accent-green font-semibold px-4 transition duration-300">
+                        OBJETIVOS
+                    </a>
+                    <a href="{% url 'core:login' %}" class="ml-6 px-6 py-2 text-main-dark-green bg-accent-green rounded-full font-bold shadow-btn-accent hover:bg-hover-green transition duration-300 transform hover:scale-105">
+                        ACESSAR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex items-center justify-center text-center relative bg-light-green-bg pt-24 pb-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <svg class="absolute inset-0 w-full h-full opacity-20" width="100%" height="100%">
+                <pattern id="leafPattern" patternUnits="userSpaceOnUse" width="40" height="40">
+                    <path d="M10 0L0 10V0H10zM30 10L20 20V10H30zM0 30L10 20V30H0zM20 30L30 40V30H20z" fill="#40B49B"/>
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#leafPattern)"/>
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl z-10 relative">
+            
+            <p class="text-2xl font-bold uppercase tracking-widest text-main-dark-green mb-4 font-display">CULTIVANDO O CONHECIMENTO</p>
+
+            <h1 class="text-5xl lg:text-5xl font-black mb-6 leading-tight tracking-tight text-accent-green font-display">
+                A EDUCAÇÃO É UM DIREITO, NÃO UM PRIVILÉGIO.
+            </h1>
+
+            <a href="#metodologia" class="inline-flex items-center justify-center px-16 py-6 text-2xl font-black rounded-full text-text-light bg-main-dark-green shadow-lg transition duration-300 transform hover:scale-[1.05] active:scale-95 hover:bg-main-dark-green/90">
+                <i class="bi bi-book-half mr-3"></i> ACESSE NOSSA PLATAFORMA
+            </a>
+            
+            <div class="mt-16 pt-6 border-t-2 border-main-dark-green/20">
+                 <p class="text-lg text-main-dark-green/80 font-bold">CONHECIMENTO PARA TODOS.</p>
+            </div>
+        </div>
+    </header>
+    
+    <section id="sobre" class="py-24 bg-main-dark-green text-text-light relative section-wave-bottom">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-20">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <div class="text-left">
+                    <span class="text-accent-green font-extrabold uppercase text-lg tracking-widest mb-2 block font-display">NOSSA RAÍZ</span>
+                    <h2 class="text-4xl font-black mb-4 mt-2 font-display text-text-light">
+                        O que é o Saber Coletivo?
+                    </h2>
+                    <p class="text-lg leading-relaxed mb-6 text-text-light/90">
+                        A educação hoje é vista como um item em um leilão, quem paga mais, pode mais. Viemos dar dignidade e oportunidade de forma justa e acessivel.
+                    </p>
+                    <p class="text-xl text-accent-green leading-relaxed font-bold border-l-4 border-accent-green pl-4">
+                        Mais do que uma plataforma, somos o reencontro entre educação e justiça social.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 text-center p-8 bg-main-dark-green/70 border border-text-light/50 rounded-xl shadow-soft-lift">
+                    
+                    <div class="p-4 border-b-2 border-accent-green/50">
+                        <i class="bi bi-cpu-fill text-6xl text-accent-green mb-2"></i>
+                        <p class="text-lg font-semibold text-text-light">Tecnologia</p>
+                    </div>
+                    <div class="p-4 border-b-2 border-accent-green/50">
+                        <i class="bi bi-people-fill text-6xl text-accent-green mb-2"></i>
+                        <p class="text-lg font-semibold text-text-light">Comunidade</p>
+                    </div>
+                    <div class="p-4 pt-6">
+                        <i class="bi bi-book-half text-6xl text-accent-green mb-2"></i>
+                        <p class="text-lg font-semibold text-text-light">Ensino</p>
+                    </div>
+                     <div class="p-4 pt-6">
+                        <i class="bi bi-universal-access text-6xl text-accent-green mb-2"></i>
+                        <p class="text-lg font-semibold text-text-light">Acessivel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="metodologia" class="py-24 bg-light-green-bg relative section-wave-top">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl relative z-20">
+            
+            <h2 class="text-5xl font-black text-center mb-20 text-main-dark-green font-display border-b-4 border-accent-green/50 pb-2 inline-block">NOSSOS PRINCIPAIS OBJETIVOS</h2>
+            
+            <div class="space-y-16">
+
+                <div class="w-full lg:w-3/4 ml-auto p-8 bg-white shadow-soft-lift border-r-8 border-accent-green flow-card transform hover:-translate-x-2 transition duration-500">
+                    <span class="text-xl font-bold text-main-dark-green mb-2 block text-right">TECNOLOGIA</span>
+                    <h3 class="text-3xl font-bold mb-2 text-accent-green font-display text-right">NOSSA FERRAMENTA</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed text-right">
+                        Nossa plataforma visa utilizar a tecnologia como ferramenta de integração social.
+                    </p>
+                </div>
+                
+                <div class="w-full lg:w-4/5 p-8 bg-white shadow-soft-lift border-l-8 border-accent-green flow-card transform hover:translate-x-2 transition duration-500">
+                    <span class="text-xl font-bold text-main-dark-green mb-2 block">COMUNIDADE</span>
+                    <h3 class="text-3xl font-bold mb-2 text-accent-green font-display">COMUNIDADE ATIVA</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Nosso intuito é unir pessoas em prol de um objetivo EDUCAÇÃO JUSTA PARA TODOS.
+                    </p>
+                </div>
+
+
+                <div class="w-full lg:w-3/4 ml-auto p-8 bg-white shadow-soft-lift border-r-8 border-accent-green flow-card transform hover:-translate-x-2 transition duration-500">
+                    <span class="text-xl font-bold text-main-dark-green mb-2 block text-right">ENSINO</span>
+                    <h3 class="text-3xl font-bold mb-2 text-accent-green font-display text-right">PROFISSIONAIS CAPACITADOS</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed text-right">
+                        Nossa plataforma conta com pessoas especializadas nos assuntos propostos, não trabalhamos com achismo. Temos COMPROMETIMENTO com a verdade e o ensino de qualidade.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-2/3 p-8 bg-white shadow-soft-lift border-l-8 border-accent-green flow-card transform hover:translate-x-2 transition duration-500">
+                    <span class="text-xl font-bold text-main-dark-green mb-2 block">Acessivel</span>
+                    <h3 class="text-3xl font-bold mb-2 text-accent-green font-display">Acessibilidade</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        O principal intuito do projeto é fornecer ensino de qualidade, com acessibilidade, construindo pontes entre a educação e a transformação social.
+                    </p>
+                </div>
+
+                
+                
+                <div class="w-full lg:w-4/5 ml-auto p-8 bg-accent-green text-text-light shadow-btn-accent border-4 border-white/80 rounded-xl text-center transform hover:scale-[1.02] transition duration-500">
+                    <i class="bi bi-chat-left-quote-fill text-5xl text-text-light/90 mb-4 block"></i>
+                    <p class="italic text-lg leading-relaxed font-semibold">"Aqui não apenas aprendi, mas encontrei um propósito e uma comunidade que me impulsionou a superar todos os limites. Minha carreira floresceu de verdade!"</p>
+                    <p class="font-bold text-md mt-4">- Maria S. (Especialista em Dados)</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <section id="cadastro" class="py-24 bg-main-dark-green text-text-light relative section-wave-bottom">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 p-8 bg-main-dark-green/90 rounded-xl shadow-section-overlay border-4 border-accent-green/50">
+                
+                <div class="text-left border-r border-accent-green/30 pr-8">
+                    <h3 class="text-4xl font-black mb-4 font-display text-text-light">
+                        Não apenas cresça. TRASFORME.
+                    </h3>
+                    <p class="text-lg text-text-light/80 mb-6 leading-relaxed">
+                        Junte-se ao projeto que busca construir uma sociedade mais justa.
+                    </p>
+                    <a href="#" class="inline-flex items-center px-10 py-4 text-xl font-bold rounded-full text-main-dark-green bg-accent-green shadow-btn-accent hover:bg-hover-green transition duration-300 transform hover:scale-105">
+                        <i class="bi bi-journal-check mr-2"></i> SEJA UM COLABORADOR
+                    </a>
+                </div>
+                
+                <div class="text-left pl-8">
+                    <h3 class="text-4xl font-black mb-4 font-display text-accent-green">
+                        Próximos Eventos
+                    </h3>
+                    <ul class="space-y-3 text-lg text-text-light/90">
+                        <li class="border-b border-accent-green/50 pb-1 flex items-center"><i class="bi bi-arrow-right-short text-xl mr-2 text-accent-green"></i> Módulo Avançado: Sustentabilidade Digital</li>
+                        <li class="border-b border-accent-green/50 pb-1 flex items-center"><i class="bi bi-arrow-right-short text-xl mr-2 text-accent-green"></i> Evento: O Futuro da Educação Consciente</li>
+                        <li class="flex items-center"><i class="bi bi-arrow-right-short text-xl mr-2 text-accent-green"></i> Curso Gratuito: Primeiros Passos na Tecnologia Verde</li>
+                    </ul>
+                    <a href="#" class="mt-4 inline-block text-accent-green font-bold hover:underline transition duration-300">
+                        Ver Calendário Completo <i class="bi bi-calendar-event ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="py-8 bg-main-dark-green text-text-light border-t border-accent-green">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg mb-4 text-text-light/80">
+                &copy; 2025 <span class="font-bold text-accent-green font-display">SABER COLETIVO</span> | A educação é um Direito, Não um Privilégio.
+            </p>
+            <div class="mt-2 flex justify-center space-x-6">
+                <a href="#" class="text-text-light/70 hover:text-accent-green transition duration-300 transform hover:scale-110"><i class="bi bi-twitter text-xl"></i></a>
+                <a href="#" class="text-text-light/70 hover:text-accent-green transition duration-300 transform hover:scale-110"><i class="bi bi-instagram text-xl"></i></a>
+                <a href="#" class="text-text-light/70 hover:text-accent-green transition duration-300 transform hover:scale-110"><i class="bi bi-linkedin text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
